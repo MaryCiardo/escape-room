@@ -1,735 +1,631 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Escape Room indovinelli</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Foresta Incantata</title>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    :root {
+      --verde-scuro: #183d32;
+      --verde: #28775b;
+      --verde-chiaro: #e8f3eb;
+      --oro: #d5ad55;
+      --avorio: #fffaf0;
+      --testo: #25352e;
+      --rosso: #b94d58;
+      --ombra: 0 18px 45px rgba(21, 48, 37, .16);
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    * { box-sizing: border-box; }
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--testo);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(213,173,85,.22), transparent 28%),
+        radial-gradient(circle at 85% 85%, rgba(40,119,91,.22), transparent 30%),
+        linear-gradient(135deg, #102d26, #315c45 55%, #193c31);
+    }
 
-        body {
-            background: linear-gradient(135deg, #dceeff, #e9e1ff, #fce5ed);
-            font-family: 'Nunito', sans-serif;
-            color: #484568;
-            text-align: center;
-            padding: 30px 15px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 0;
-        }
+    .contenitore {
+      width: min(100%, 980px);
+      background: var(--avorio);
+      border: 3px solid var(--oro);
+      border-radius: 24px;
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--ombra);
+      text-align: center;
+    }
 
-        /* PAGINA INIZIALE */
+    .sopratitolo {
+      margin: 0 0 10px;
+      color: var(--verde);
+      font: 700 12px/1.4 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
 
-        #pagina-iniziale {
-            width: 100%;
-            max-width: 650px;
-            margin: auto;
-            background: rgba(255,255,255,0.85);
-            padding: 45px 35px;
-            border-radius: 30px;
-            box-shadow: 0 12px 35px rgba(89,79,140,0.16);
-            border: 3px solid white;
-        }
+    h1 {
+      margin: 0;
+      color: var(--verde-scuro);
+      font-size: clamp(34px, 6vw, 54px);
+      line-height: 1.08;
+    }
 
-        .decorazione {
-            font-size: 65px;
-            margin-bottom: 10px;
-        }
+    .ornamento {
+      color: var(--oro);
+      font-size: 25px;
+      margin: 12px 0 24px;
+      letter-spacing: .35em;
+    }
 
-        #pagina-iniziale h1 {
-            color: #65549b;
-            font-size: 2.5rem;
-            font-weight: 900;
-            margin: 10px 0;
-        }
+    .descrizione {
+      max-width: 650px;
+      margin: 0 auto 26px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
 
-        #pagina-iniziale p {
-            font-size: 1.15rem;
-            line-height: 1.6;
-            color: #68617e;
-            margin-bottom: 30px;
-        }
+    .campi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 620px;
+      margin: 0 auto 18px;
+    }
 
-        .campo {
-            text-align: left;
-            margin: 18px auto;
-            max-width: 400px;
-        }
+    input {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid #c8d6ca;
+      border-radius: 12px;
+      background: white;
+      color: var(--testo);
+      font: 16px Arial, sans-serif;
+      outline: none;
+    }
 
-        .campo label {
-            display: block;
-            font-weight: 800;
-            margin-bottom: 7px;
-            color: #65549b;
-            font-size: 1rem;
-        }
+    input:focus {
+      border-color: var(--verde);
+      box-shadow: 0 0 0 3px rgba(40,119,91,.13);
+    }
 
-        .campo input {
-            width: 100%;
-            padding: 15px;
-            border: 2px solid #d4c9f2;
-            border-radius: 14px;
-            font-family: 'Nunito', sans-serif;
-            font-size: 1.1rem;
-            outline: none;
-            transition: 0.3s;
-        }
+    button {
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .15s ease, filter .15s ease, opacity .15s ease;
+    }
 
-        .campo input:focus {
-            border-color: #8d7bd2;
-            box-shadow: 0 0 0 4px rgba(141,123,210,0.15);
-        }
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
 
-        .pulsante-inizia {
-            background: linear-gradient(135deg, #8978d2, #b18bdc);
-            color: white;
-            border: none;
-            padding: 16px 45px;
-            border-radius: 30px;
-            font-family: 'Nunito', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 900;
-            cursor: pointer;
-            margin-top: 25px;
-            box-shadow: 0 7px 18px rgba(105,91,170,0.25);
-            transition: 0.3s;
-        }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .58;
+    }
 
-        .pulsante-inizia:hover {
-            transform: translateY(-4px) scale(1.04);
-            box-shadow: 0 12px 25px rgba(105,91,170,0.3);
-        }
+    .primario {
+      padding: 15px 28px;
+      color: white;
+      background: linear-gradient(135deg, #28775b, #174b3a);
+      box-shadow: 0 8px 18px rgba(24,61,50,.2);
+      font: 700 15px Arial, sans-serif;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
 
-        #errore {
-            color: #e45d83;
-            font-weight: 800;
-            margin-top: 15px;
-            min-height: 25px;
-        }
+    .errore {
+      min-height: 22px;
+      margin: 12px 0 0;
+      color: var(--rosso);
+      font: 14px Arial, sans-serif;
+    }
 
-        /* AREA GIOCO */
+    #pagina-gioco, #pagina-finale { display: none; }
 
-        #pagina-gioco {
-            display: none;
-            width: 100%;
-            flex-direction: column;
-            align-items: center;
-        }
+    .barra-livello {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin: 0 0 22px;
+    }
 
-        #titolo-livello {
-            font-size: 2rem;
-            font-weight: 900;
-            letter-spacing: 3px;
-            color: #65549b;
-            background: rgba(255,255,255,0.85);
-            padding: 12px 35px;
-            border-radius: 18px;
-            margin-bottom: 25px;
-            box-shadow: 0 6px 18px rgba(89,79,140,0.12);
-        }
+    .pallino {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #d7dfd6;
+    }
 
-        h1#domanda {
-            font-size: 2rem;
-            font-weight: 800;
-            max-width: 850px;
-            width: 100%;
-            margin: 0 auto 45px auto;
-            line-height: 1.5;
-            color: #514b79;
-            background: rgba(255,255,255,0.78);
-            padding: 30px 35px;
-            border-radius: 25px;
-            box-shadow: 0 10px 30px rgba(89,79,140,0.12);
-            border: 2px solid rgba(255,255,255,0.9);
-        }
+    .pallino.attivo { background: var(--oro); }
 
-        #area-bottoni {
-            border-collapse: separate;
-            border-spacing: 30px 25px;
-            margin: 0 auto 35px auto;
-            table-layout: fixed;
-        }
+    #titolo-livello {
+      margin: 0 0 14px;
+      color: var(--verde);
+      font: 700 14px Arial, sans-serif;
+      letter-spacing: .18em;
+    }
 
-        #area-bottoni td {
-            width: 200px;
-            height: 200px;
-            padding: 0;
-            text-align: center;
-            vertical-align: middle;
-        }
+    #domanda {
+      max-width: 790px;
+      margin: 0 auto 26px;
+      color: var(--verde-scuro);
+      font-size: clamp(18px, 2.5vw, 22px);
+      line-height: 1.55;
+    }
 
-        button.scelta {
-            background: rgba(255,255,255,0.96);
-            border: 4px solid #c9bdf0;
-            border-radius: 28px;
-            padding: 12px;
-            cursor: pointer;
-            transition: all 0.35s ease;
-            box-shadow: 0 9px 22px rgba(105,91,170,0.17);
-            width: 200px;
-            height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    #area-bottoni {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
 
-        button.scelta:hover {
-            background: white;
-            border-color: #8d7bd2;
-            transform: translateY(-7px) scale(1.04);
-            box-shadow: 0 16px 30px rgba(104,87,170,0.28);
-        }
+    .scelta {
+      min-width: 0;
+      padding: 12px;
+      border: 2px solid #dce5dc;
+      background: #fff;
+      color: var(--verde-scuro);
+      box-shadow: 0 5px 14px rgba(20,50,35,.07);
+    }
 
-        button.scelta:disabled {
-            cursor: default;
-            opacity: 0.8;
-        }
+    .scelta:hover:not(:disabled) {
+      border-color: var(--oro);
+      background: #fffdf6;
+    }
 
-        button img {
-            display: block;
-            width: 175px;
-            height: 175px;
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            transition: transform 0.35s ease;
-            filter: drop-shadow(0 3px 4px rgba(0,0,0,0.12));
-        }
+    .scelta img {
+      display: block;
+      width: 100%;
+      height: 132px;
+      object-fit: contain;
+      margin: 0 auto 9px;
+    }
 
-        button.scelta:hover img {
-            transform: scale(1.08);
-        }
+    .scelta span {
+      display: block;
+      font: 700 13px Arial, sans-serif;
+    }
 
-        #testo {
-            font-size: 24px;
-            font-weight: 800;
-            margin-top: 15px;
-            min-height: 35px;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            color: #4d5d67;
-        }
+    #testo {
+      min-height: 28px;
+      margin: 22px 0 0;
+      color: #65549b;
+      font: 700 15px/1.5 Arial, sans-serif;
+    }
 
-        /* SCHERMATA FINALE */
+    .attesa-simbolo {
+      margin: 20px auto 8px;
+      color: var(--oro);
+      font-size: 42px;
+      animation: pulsazione 1.8s ease-in-out infinite;
+    }
 
-        #pagina-finale {
-            display: none;
-            width: 100%;
-            max-width: 700px;
-            margin: auto;
-            background: rgba(255,255,255,0.9);
-            padding: 45px 30px;
-            border-radius: 30px;
-            box-shadow: 0 12px 35px rgba(89,79,140,0.16);
-            border: 3px solid white;
-        }
+    @keyframes pulsazione {
+      0%, 100% { opacity: .55; transform: scale(.96); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
 
-        #pagina-finale .trofeo {
-            font-size: 90px;
-            margin-bottom: 10px;
-            animation: salta 1.2s infinite alternate;
-        }
+    .finale-titolo {
+      color: var(--verde-scuro);
+      font-size: clamp(32px, 6vw, 48px);
+      margin: 0 0 12px;
+    }
 
-        @keyframes salta {
-            from {
-                transform: translateY(0);
-            }
-            to {
-                transform: translateY(-12px);
-            }
-        }
+    .finale-testo {
+      max-width: 650px;
+      margin: 0 auto 24px;
+      font-size: 19px;
+      line-height: 1.6;
+    }
 
-        #pagina-finale h1 {
-            color: #65549b;
-            font-size: 2.5rem;
-            font-weight: 900;
-            margin: 10px 0;
-        }
+    .nome-vincitore {
+      color: var(--verde);
+      font-weight: bold;
+    }
 
-        #nome-vincitore {
-            color: #d477a0;
-            font-size: 2rem;
-            font-weight: 900;
-            margin: 20px 0;
-        }
+    .nota {
+      margin-top: 20px;
+      color: #718078;
+      font: 12px/1.5 Arial, sans-serif;
+    }
 
-        #pagina-finale p {
-            font-size: 1.2rem;
-            line-height: 1.7;
-            color: #68617e;
-        }
-
-        .pulsante-ripeti {
-            background: linear-gradient(135deg, #8978d2, #b18bdc);
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            border-radius: 30px;
-            font-family: 'Nunito', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 900;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: 0.3s;
-        }
-
-        .pulsante-ripeti:hover {
-            transform: scale(1.05);
-        }
-
-        /* PIE' DI PAGINA */
-
-        #pie-pagina {
-            margin-top: auto;
-            padding: 20px 15px 10px;
-            font-size: 1rem;
-            font-weight: 800;
-            color: #65549b;
-            letter-spacing: 1px;
-            border-top: 2px solid rgba(101,84,155,0.25);
-            width: 100%;
-            max-width: 750px;
-        }
-
-        /* RESPONSIVE */
-
-        @media (max-width: 600px) {
-
-            #pagina-iniziale {
-                padding: 30px 20px;
-            }
-
-            #pagina-iniziale h1,
-            #pagina-finale h1 {
-                font-size: 1.8rem;
-            }
-
-            #nome-vincitore {
-                font-size: 1.5rem;
-            }
-
-            #titolo-livello {
-                font-size: 1.5rem;
-                padding: 10px 22px;
-            }
-
-            h1#domanda {
-                font-size: 1.4rem;
-                max-width: 95%;
-                padding: 22px 18px;
-                margin-bottom: 25px;
-            }
-
-            #area-bottoni {
-                border-spacing: 12px 15px;
-            }
-
-            #area-bottoni td {
-                width: 145px;
-                height: 145px;
-            }
-
-            button.scelta {
-                width: 145px;
-                height: 145px;
-                padding: 9px;
-                border-radius: 22px;
-            }
-
-            button img {
-                width: 125px;
-                height: 125px;
-            }
-
-            #testo {
-                font-size: 19px;
-            }
-
-            #pie-pagina {
-                font-size: 0.85rem;
-            }
-        }
-
-        @media (max-width: 340px) {
-
-            #area-bottoni {
-                border-spacing: 8px 12px;
-            }
-
-            #area-bottoni td {
-                width: 125px;
-                height: 125px;
-            }
-
-            button.scelta {
-                width: 125px;
-                height: 125px;
-            }
-
-            button img {
-                width: 105px;
-                height: 105px;
-            }
-        }
-
-    </style>
+    @media (max-width: 680px) {
+      .campi { grid-template-columns: 1fr; }
+      #area-bottoni { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .scelta img { height: 112px; }
+      .contenitore { padding: 24px 17px; }
+    }
+  </style>
 </head>
 
 <body>
-
-    <!-- PAGINA INIZIALE -->
-
+  <main class="contenitore">
     <section id="pagina-iniziale">
+      <p class="sopratitolo">Un'avventura tra enigmi e magia</p>
+      <h1>La Foresta Incantata</h1>
+      <div class="ornamento">✦ ❧ ✦</div>
 
-        <div class="decorazione">🧩 ✨</div>
+      <p class="descrizione">
+        Benvenuti, esploratori! Inserite i vostri nomi e preparatevi
+        a superare gli enigmi della Foresta Incantata.
+      </p>
 
-        <h1>Escape Room Indovinelli!</h1>
+      <div class="campi">
+        <input id="nome" type="text" autocomplete="given-name"
+               placeholder="Nome" maxlength="40">
+        <input id="cognome" type="text" autocomplete="family-name"
+               placeholder="Cognome" maxlength="40">
+      </div>
 
-        <p>
-            Sei pronto a mettere alla prova il tuo intuito?
-            Osserva attentamente le immagini, leggi gli indovinelli
-            e trova la risposta corretta!
-            <br><br>
-            Inserisci il tuo nome e preparati a giocare!
-        </p>
-
-        <div class="campo">
-            <label for="nome">Nome</label>
-            <input type="text" id="nome" placeholder="Inserisci il tuo nome">
-        </div>
-
-        <div class="campo">
-            <label for="cognome">Cognome</label>
-            <input type="text" id="cognome" placeholder="Inserisci il tuo cognome">
-        </div>
-
-        <div id="errore"></div>
-
-        <button class="pulsante-inizia" id="inizia">
-            INIZIA IL GIOCO 🚀
-        </button>
-
+      <button id="inizia" class="primario" type="button">Inizia l'avventura</button>
+      <p id="errore" class="errore" role="alert"></p>
+      <p class="nota">Assicuratevi che il programma Python sia avviato prima di iniziare.</p>
     </section>
-
-
-    <!-- AREA DI GIOCO -->
 
     <section id="pagina-gioco">
+      <p class="sopratitolo">La Foresta Incantata</p>
+      <h1 style="font-size:clamp(29px,5vw,43px)">Il cammino degli esploratori</h1>
+      <div class="ornamento">✦ ❧ ✦</div>
 
-        <div id="titolo-livello">INDOVINELLO 1</div>
+      <div class="barra-livello" aria-label="Avanzamento">
+        <span class="pallino" id="pallino-1"></span>
+        <span class="pallino" id="pallino-2"></span>
+        <span class="pallino" id="pallino-3"></span>
+      </div>
 
-        <h1 id="domanda">Caricamento...</h1>
+      <h2 id="titolo-livello" style="display:none"></h2>
+      <p id="domanda" style="display:none"></p>
 
-        <table id="area-bottoni">
+      <div id="area-bottoni" style="display:none">
+        <button class="scelta" type="button" data-choice="0">
+          <img id="im1" src="dinamite.png" alt="Dinamite">
+          <span id="desc1">Dinamite</span>
+        </button>
+        <button class="scelta" type="button" data-choice="1">
+          <img id="im2" src="sword.png" alt="Spada">
+          <span id="desc2">Spada</span>
+        </button>
+        <button class="scelta" type="button" data-choice="2">
+          <img id="im3" src="charging.png" alt="Ricarica">
+          <span id="desc3">Ricarica</span>
+        </button>
+        <button class="scelta" type="button" data-choice="3">
+          <img id="im4" src="commanding.png" alt="Grido di comando">
+          <span id="desc4">Grido di comando</span>
+        </button>
+      </div>
 
-            <tr>
-                <td>
-                    <button class="scelta">
-                        <img id="im1" src="" alt="">
-                    </button>
-                </td>
-
-                <td>
-                    <button class="scelta">
-                        <img id="im2" src="" alt="">
-                    </button>
-                </td>
-            </tr>
-
-            <tr>
-                <td>
-                    <button class="scelta">
-                        <img id="im3" src="" alt="">
-                    </button>
-                </td>
-
-                <td>
-                    <button class="scelta">
-                        <img id="im4" src="" alt="">
-                    </button>
-                </td>
-            </tr>
-
-        </table>
-
-        <div id="testo"></div>
-
+      <div class="attesa-simbolo" id="simbolo-attesa" style="display:none">✧</div>
+      <p id="testo" aria-live="polite">
+        In attesa del collegamento con Python...
+      </p>
     </section>
-
-
-    <!-- SCHERMATA FINALE -->
 
     <section id="pagina-finale">
-
-        <div class="trofeo">🏆</div>
-
-        <h1>GIOCO COMPLETATO!</h1>
-
-        <div id="nome-vincitore"></div>
-
-        <p>
-            Complimenti! Hai superato tutti gli indovinelli
-            e dimostrato di avere un ottimo intuito!
-            <br><br>
-            Sei stato davvero bravissimo!
-        </p>
-
-        <div style="font-size: 40px; margin: 20px;">
-            🎉 🌟 🎊
-        </div>
-
-        <button class="pulsante-ripeti" id="ripeti">
-            GIOCA DI NUOVO 🔄
-        </button>
-
+      <p class="sopratitolo">Avventura completata</p>
+      <div class="ornamento">✦ ❧ ✦</div>
+      <h2 class="finale-titolo">Complimenti, esploratori!</h2>
+      <p class="finale-testo">
+        Avete superato tutti e tre gli indovinelli disponibili in questa
+        versione di prova. La vostra avventura nella Foresta Incantata
+        proseguirà presto!
+      </p>
+      <p class="finale-testo">Bravissimi <span id="nome-vincitore" class="nome-vincitore"></span>!</p>
+      <button id="ripeti" class="primario" type="button">Torna all'inizio</button>
     </section>
+  </main>
 
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getDatabase, ref, push, set, update, onValue, off
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
-    <!-- PIE' DI PAGINA -->
+    // =====================================================
+    // FIREBASE - STESSO DATABASE USATO DAL PYTHON
+    // =====================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDHH9iKFwP1s0I4NF-IjaYn0fw4PkRgZjU",
+      authDomain: "escape-room-84179.firebaseapp.com",
+      databaseURL: "https://escape-room-84179-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "escape-room-84179",
+      storageBucket: "escape-room-84179.firebasestorage.app",
+      messagingSenderId: "960704620341",
+      appId: "1:960704620341:web:7458301344d6c8dc9e0e7c",
+      measurementId: "G-2RFG6ZKYQR"
+    };
 
-    <footer id="pie-pagina">
-        Cristiano Goto, Zarattini Emily, Christian Mingolla – 4AIT
-    </footer>
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
 
+    // =====================================================
+    // I TRE INDOVINELLI ORIGINALI
+    // Le immagini devono stare nella stessa cartella di index.html.
+    // =====================================================
+    const indovinelli = [
+      {
+        domanda: "Non sono uno scudo, perché non mi limito a difendere. Non sono una corona, perché non rappresento il potere. Sono l’arma che un cavaliere impugna quando affronta il pericolo senza paura. Quale simbolo rappresento?",
+        immagini: ["dinamite.png", "sword.png", "charging.png", "commanding.png"],
+        descrizioni: ["Dinamite", "Spada", "Ricarica", "Grido di comando"],
+        rispostaGiusta: "sword.png"
+      },
+      {
+        domanda: "Non sono una chiave, ma posso aprire un passaggio. Non sono una torcia, ma posso produrre un grande bagliore. Quando esplodo, la mia forza può abbattere anche gli ostacoli più resistenti. Che cosa sono? Osservate attentamente il torrente e cercate il simbolo corretto.",
+        immagini: ["minotaur.png", "wrecking.png", "dinamite.png", "sea.png"],
+        descrizioni: ["Minotauro", "Palla demolitrice", "Dinamite", "Mostro marino"],
+        rispostaGiusta: "dinamite.png"
+      },
+      {
+        domanda: "Non sono il re della savana e non volo nel cielo. Sono grande e potente, vivo nelle foreste e, quando voglio farmi sentire, lancio un urlo fortissimo. La mia voce risuona tra gli alberi e il mio istinto mi guida. Quale animale sono?",
+        immagini: ["minotaur.png", "sea.png", "commanding.png", "gorilla.png"],
+        descrizioni: ["Minotauro", "Mostro marino", "Grido di comando", "Gorilla"],
+        rispostaGiusta: "gorilla.png"
+      }
+    ];
 
-    <script>
+    let partitaRef = null;
+    let annullaAscolto = null;
+    let nomeGiocatore = "";
+    let cognomeGiocatore = "";
+    let livelloAttuale = 0;
+    let giocoBloccato = true;
+    let ultimoLivelloMostrato = 0;
+    let invioInCorso = false;
 
-        // DATI DEL GIOCATORE
+    const $ = (id) => document.getElementById(id);
 
-        var nomeGiocatore = "";
-        var cognomeGiocatore = "";
+    function mostraAttesa(messaggio) {
+      $("titolo-livello").style.display = "none";
+      $("domanda").style.display = "none";
+      $("area-bottoni").style.display = "none";
+      $("simbolo-attesa").style.display = "block";
+      $("testo").textContent = messaggio;
+      document.querySelectorAll(".scelta").forEach(b => b.disabled = true);
+    }
 
+    function aggiornaPallini(livello) {
+      for (let i = 1; i <= 3; i++) {
+        $("pallino-" + i).classList.toggle("attivo", i <= livello);
+      }
+    }
 
-        // ELENCO DEGLI INDOVINELLI
+    function mostraIndovinello(numeroLivello) {
+      const indice = numeroLivello - 1;
+      if (indice < 0 || indice >= indovinelli.length) return;
+      if (ultimoLivelloMostrato === numeroLivello) return;
 
-        var indovinelli = [
+      const item = indovinelli[indice];
+      livelloAttuale = indice;
+      ultimoLivelloMostrato = numeroLivello;
+      giocoBloccato = false;
 
-            {
-                domanda: "Non sono uno scudo, perché non mi limito a difendere. Non sono una corona, perché non rappresento il potere. Sono l’arma che un cavaliere impugna quando affronta il pericolo senza paura. Quale simbolo rappresento?",
+      $("simbolo-attesa").style.display = "none";
+      $("titolo-livello").textContent = "INDOVINELLO " + numeroLivello;
+      $("titolo-livello").style.display = "block";
+      $("domanda").textContent = item.domanda;
+      $("domanda").style.display = "block";
 
-                immagini: [
-                    "dinamite.png",
-                    "sword.png",
-                    "charging.png",
-                    "commanding.png"
-                ],
+      item.immagini.forEach((file, i) => {
+        const img = $("im" + (i + 1));
+        img.src = file;
+        img.alt = item.descrizioni[i];
+        $("desc" + (i + 1)).textContent = item.descrizioni[i];
+      });
 
-                descrizioni: [
-                    "Dinamite",
-                    "Spada",
-                    "Ricarica",
-                    "Grido di comando"
-                ],
+      $("area-bottoni").style.display = "grid";
+      $("testo").style.color = "#279b70";
+      $("testo").textContent = "Scegli l'emblema corretto!";
+      document.querySelectorAll(".scelta").forEach(b => b.disabled = false);
+      aggiornaPallini(numeroLivello);
 
-                rispostaGiusta: "sword.png"
-            },
+      console.log("INDOVINELLO MOSTRATO:", numeroLivello);
+    }
 
-            {
-                domanda: "Non sono una chiave, ma posso aprire un passaggio. Non sono una torcia, ma posso produrre un grande bagliore. Quando esplodo, la mia forza può abbattere anche gli ostacoli più resistenti. Che cosa sono? Osservate attentamente il torrente e cercate il simbolo corretto.",
+    async function salvaSuFirebase(dati) {
+      if (!partitaRef) throw new Error("Nessuna partita Firebase attiva.");
+      await update(partitaRef, {
+        ...dati,
+        ultimoAggiornamento: new Date().toISOString()
+      });
+    }
 
-                immagini: [
-                    "minotaur.png",
-                    "wrecking.png",
-                    "dinamite.png",
-                    "sea.png"
-                ],
+    function mostraFinale() {
+      giocoBloccato = true;
+      $("pagina-gioco").style.display = "none";
+      $("pagina-finale").style.display = "block";
+      $("nome-vincitore").textContent = `${nomeGiocatore} ${cognomeGiocatore}`;
+    }
 
-                descrizioni: [
-                    "Minotauro",
-                    "Palla demolitrice",
-                    "Dinamite",
-                    "Mostro marino"
-                ],
+    function ascoltaPython() {
+      if (!partitaRef || annullaAscolto) return;
 
-                rispostaGiusta: "dinamite.png"
-            },
+      annullaAscolto = onValue(partitaRef, async (snapshot) => {
+        if (!snapshot.exists()) return;
 
-            {
-                domanda: "Non sono il re della savana e non volo nel cielo. Sono grande e potente, vivo nelle foreste e, quando voglio farmi sentire, lancio un urlo fortissimo. La mia voce risuona tra gli alberi e il mio istinto mi guida. Quale animale sono?",
+        const dati = snapshot.val();
+        console.log("DATI RICEVUTI DA FIREBASE:", dati);
 
-                immagini: [
-                    "minotaur.png",
-                    "sea.png",
-                    "commanding.png",
-                    "gorilla.png"
-                ],
-
-                descrizioni: [
-                    "Minotauro",
-                    "Mostro marino",
-                    "Grido di comando",
-                    "Gorilla"
-                ],
-
-                rispostaGiusta: "gorilla.png"
-            }
-
-        ];
-
-
-        var livelloAttuale = 0;
-        var giocoBloccato = false;
-
-
-        // AVVIO DEL GIOCO
-
-        $("#inizia").click(function() {
-
-            nomeGiocatore = $("#nome").val().trim();
-            cognomeGiocatore = $("#cognome").val().trim();
-
-            if (nomeGiocatore === "" || cognomeGiocatore === "") {
-
-                $("#errore").text("Inserisci sia il nome sia il cognome!");
-
-                return;
-            }
-
-            $("#errore").text("");
-
-            $("#pagina-iniziale").hide();
-
-            $("#pagina-gioco").css("display", "flex");
-
-            livelloAttuale = 0;
-
-            caricaLivello(livelloAttuale);
-
-        });
-
-
-        // CARICAMENTO DI UN INDOVINELLO
-
-        function caricaLivello(indice) {
-
-            var dati = indovinelli[indice];
-
-            $("#titolo-livello").text("INDOVINELLO " + (indice + 1));
-
-            $("#domanda").text(dati.domanda);
-
-            // Caricamento delle immagini
-
-            $("#im1").attr("src", dati.immagini[0]);
-            $("#im2").attr("src", dati.immagini[1]);
-            $("#im3").attr("src", dati.immagini[2]);
-            $("#im4").attr("src", dati.immagini[3]);
-
-            // Aggiornamento delle descrizioni ALT
-
-            $("#im1").attr("alt", dati.descrizioni[0]);
-            $("#im2").attr("alt", dati.descrizioni[1]);
-            $("#im3").attr("alt", dati.descrizioni[2]);
-            $("#im4").attr("alt", dati.descrizioni[3]);
-
-            $("#testo").text("");
-
-            $(".scelta").prop("disabled", false);
-
-            giocoBloccato = false;
-
+        // Python comunica che l'indovinello è pronto.
+        if (
+          dati.fase === "mostra_indovinello" &&
+          Number.isInteger(dati.livello) &&
+          dati.livello >= 1 &&
+          dati.livello <= 3
+        ) {
+          mostraIndovinello(dati.livello);
+          return;
         }
 
-
-        // CONTROLLO DELLA RISPOSTA
-
-        $(document).ready(function() {
-
-            $(".scelta").click(function() {
-
-                if (giocoBloccato) {
-                    return;
-                }
-
-                var immagineScelta = $(this).find("img").attr("src");
-
-                var soluzione = indovinelli[livelloAttuale].rispostaGiusta;
-
-                if (immagineScelta === soluzione) {
-
-                    giocoBloccato = true;
-
-                    $(".scelta").prop("disabled", true);
-
-                    $("#testo")
-                        .css("color", "#279b70")
-                        .text("Risposta esatta!");
-
-                    setTimeout(function() {
-
-                        livelloAttuale++;
-
-                        if (livelloAttuale < indovinelli.length) {
-
-                            caricaLivello(livelloAttuale);
-
-                        } else {
-
-                            terminaGioco();
-
-                        }
-
-                    }, 1100);
-
-                } else {
-
-                    $("#testo")
-                        .css("color", "#e45d83")
-                        .text("Risposta sbagliata, riprova!");
-
-                }
-
-            });
-
-
-            // PULSANTE PER RICOMINCIARE
-
-            $("#ripeti").click(function() {
-
-                livelloAttuale = 0;
-                giocoBloccato = false;
-
-                $("#pagina-finale").hide();
-
-                $("#pagina-iniziale").show();
-
-                $("#nome").val("");
-                $("#cognome").val("");
-
-                nomeGiocatore = "";
-                cognomeGiocatore = "";
-
-            });
-
-        });
-
-
-        // FINE DEL GIOCO
-
-        function terminaGioco() {
-
-            $("#pagina-gioco").hide();
-
-            $("#nome-vincitore").text(
-                nomeGiocatore + " " + cognomeGiocatore
-            );
-
-            $("#pagina-finale").css("display", "block");
-
+        // Il terzo indovinello conclude questa versione di prova.
+        if (dati.fase === "gioco_completato" && dati.completata === true) {
+          mostraFinale();
+          return;
         }
 
-    </script>
+        if (dati.statoPython === "errore") {
+          mostraAttesa("Si è verificato un problema nel programma Python. Controllare il terminale.");
+          $("testo").style.color = "#b94d58";
+        }
+      });
+    }
 
+    // =====================================================
+    // AVVIO: CREA LA PARTITA E ASPETTA PYTHON
+    // =====================================================
+    $("inizia").addEventListener("click", async () => {
+      nomeGiocatore = $("nome").value.trim();
+      cognomeGiocatore = $("cognome").value.trim();
+
+      if (!nomeGiocatore || !cognomeGiocatore) {
+        $("errore").textContent = "Inserisci sia il nome sia il cognome.";
+        return;
+      }
+
+      $("errore").textContent = "";
+      $("inizia").disabled = true;
+
+      try {
+        partitaRef = push(ref(database, "partite"));
+
+        await set(partitaRef, {
+          nome: nomeGiocatore,
+          cognome: cognomeGiocatore,
+          stato: "in_corso",
+          fase: "avvio",
+          livello: 1,
+          ultimaRisposta: null,
+          risposteCorrette: 0,
+          totaleIndovinelli: 3,
+          completata: false,
+          statoPython: "in_attesa",
+          dataInizio: new Date().toISOString()
+        });
+
+        $("pagina-iniziale").style.display = "none";
+        $("pagina-gioco").style.display = "block";
+        ultimoLivelloMostrato = 0;
+        livelloAttuale = 0;
+        giocoBloccato = true;
+
+        mostraAttesa("Partita creata. In attesa che Python e Google Nest Mini siano pronti...");
+        ascoltaPython();
+
+        console.log("PARTITA CREATA:", partitaRef.key);
+      } catch (errore) {
+        console.error("ERRORE AVVIO:", errore);
+        $("errore").textContent = "Impossibile avviare la partita. Controlla la connessione a Firebase.";
+        $("inizia").disabled = false;
+      }
+    });
+
+    // =====================================================
+    // RISPOSTE AI TRE INDOVINELLI
+    // =====================================================
+    document.querySelectorAll(".scelta").forEach((pulsante) => {
+      pulsante.addEventListener("click", async () => {
+        if (giocoBloccato || invioInCorso) return;
+
+        const item = indovinelli[livelloAttuale];
+        if (!item) return;
+
+        const indiceScelta = Number(pulsante.dataset.choice);
+        const immagineScelta = item.immagini[indiceScelta];
+
+        if (immagineScelta !== item.rispostaGiusta) {
+          $("testo").style.color = "#b94d58";
+          $("testo").textContent = "Risposta sbagliata, riprova!";
+          return;
+        }
+
+        giocoBloccato = true;
+        invioInCorso = true;
+        document.querySelectorAll(".scelta").forEach(b => b.disabled = true);
+
+        try {
+          const risposteCorrette = livelloAttuale + 1;
+
+          // Dopo il terzo indovinello chiudiamo la versione di prova.
+          // Non chiediamo ancora il codice finale né avviamo la quarta tappa.
+          if (livelloAttuale === 2) {
+            $("testo").style.color = "#279b70";
+            $("testo").textContent = "Terzo indovinello superato! Avventura completata per questa versione.";
+
+            await salvaSuFirebase({
+              fase: "gioco_completato",
+              livello: 3,
+              ultimaRisposta: "corretta",
+              risposteCorrette: 3,
+              totaleIndovinelli: 3,
+              completata: true,
+              stato: "completato",
+              statoPython: "pronto",
+              dataFine: new Date().toISOString()
+            });
+            return;
+          }
+
+          // Comunica a Python la risposta corretta e il numero
+          // del prossimo indovinello che dovrà essere mostrato.
+          await salvaSuFirebase({
+            fase: "in_attesa_python",
+            livello: livelloAttuale + 2,
+            ultimaRisposta: "corretta",
+            risposteCorrette,
+            statoPython: "in_attesa"
+          });
+
+          mostraAttesa("Risposta corretta! Aspettate che Python completi il passaggio prima del prossimo indovinello.");
+        } catch (errore) {
+          console.error("ERRORE INVIO RISPOSTA:", errore);
+          $("testo").style.color = "#b94d58";
+          $("testo").textContent = "Non riesco a comunicare con Firebase. Riprova.";
+          giocoBloccato = false;
+          document.querySelectorAll(".scelta").forEach(b => b.disabled = false);
+        } finally {
+          invioInCorso = false;
+        }
+      });
+    });
+
+    // =====================================================
+    // RITORNO ALLA SCHERMATA INIZIALE
+    // =====================================================
+    $("ripeti").addEventListener("click", () => {
+      if (partitaRef && annullaAscolto) {
+        annullaAscolto();
+        annullaAscolto = null;
+      }
+
+      partitaRef = null;
+      livelloAttuale = 0;
+      ultimoLivelloMostrato = 0;
+      giocoBloccato = true;
+      invioInCorso = false;
+      nomeGiocatore = "";
+      cognomeGiocatore = "";
+
+      $("pagina-finale").style.display = "none";
+      $("pagina-gioco").style.display = "none";
+      $("pagina-iniziale").style.display = "block";
+      $("nome").value = "";
+      $("cognome").value = "";
+      $("inizia").disabled = false;
+      $("errore").textContent = "";
+      aggiornaPallini(0);
+    });
+
+    console.log("HTML PRONTO. DATABASE:", firebaseConfig.databaseURL);
+  </script>
 </body>
 </html>
